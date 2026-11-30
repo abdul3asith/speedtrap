@@ -264,7 +264,33 @@ def main(
                     f"{r['wall_ms_per_action']:.1f} ms per action"
                 )
                 print("download the trace with:")
-                print(f"  mkdir -p results/traces && modal volume get hf-cache {r['trace']} results/traces/")
+                print(
+                    f"  mkdir -p results/traces && modal volume get hf-cache {r['trace']} results/traces/"
+                )
                 print(
                     f"  modal volume get hf-cache {r['trace'].replace('.json', '_summary.json')} results/traces/"
                 )
+
+
+@app.function(
+    gpu=GPU,
+    cpu=8.0,
+    timeout=7200,
+    volumes={"/root/.cache/huggingface": hf_cache},
+    secrets=[
+        modal.Secret.from_name("huggingface"),
+        modal.Secret.from_dict({"TORCH_LOGS": "graph_breaks,recompiles"}),
+    ],
+)
+def graph_breaks(
+    model: str = "smolvla", technique: str = "int8_compile", calls: int = 2
+):
+    from benchmarks.models import get_model
+    from benchmarks.policy import act, load_policy, make_observation
+    from benchmarks.techniques import get_technique
+
+    bundle = load_policy(get_model(model), get_technique(technique))
+    obs = make_observation(bundle)
+    for i in range(calls):
+        act(bundle, obs)
+        print(f"call {i} done", flush=True)

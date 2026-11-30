@@ -36,6 +36,7 @@ TECHNIQUES: dict[str, Technique] = {
     # Quantization
     "int8_weight": Technique("int8_weight", quant="int8"),
     "int4_weight": Technique("int4_weight", quant="int4"),
+    "int8_compile": Technique("int8_compile", quant="int8", compile_mode="default"),
 }
 
 
