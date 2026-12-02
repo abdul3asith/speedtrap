@@ -104,7 +104,7 @@ Add a `ModelSpec` to `MODELS` in [benchmarks/models.py](benchmarks/models.py): t
 ## Citation
 ```bibtex
 @misc{basith2026speedtrap,
-  authors = {Mohammad Abdul Basith, Aamir Shoeb},
+  authors = {Mohammad Abdul Basith},
   title  = {Does a Faster VLA Still Work? Certifying Compilation and Quantization Across GPUs},
   year   = {2026},
   url    = {https://github.com/abdul3asith/speedtrap}
